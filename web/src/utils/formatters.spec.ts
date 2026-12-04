@@ -474,6 +474,13 @@ describe("formatTimeWithSuffix", () => {
     expect(formatTimeWithSuffix(2_000_000)).toBe("2.00s");
   });
 
+  it("moves up a unit when the value rounds to the next one", () => {
+    expect(formatTimeWithSuffix(999.999)).toBe("1.00ms");
+    expect(formatTimeWithSuffix(999_999)).toBe("1.00s");
+    expect(formatTimeWithSuffix(59_999_999)).toBe("1.00m");
+    expect(formatTimeWithSuffix(999.994)).toBe("999.99us");
+  });
+
   it("formats microseconds >= 60_000_000 with 'm' suffix", () => {
     expect(formatTimeWithSuffix(120_000_000)).toBe("2.00m");
   });

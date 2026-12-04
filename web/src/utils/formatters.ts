@@ -206,20 +206,24 @@ export const addCommasToNumber = (number: number) => {
   return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 };
 
+// True when `value` would print as `limit` or more at two decimals, so it belongs in
+// the next unit up (999 999us is "1.00s", not "1000.00ms").
+const roundsUpTo = (value: number, limit: number) => Number(value.toFixed(2)) >= limit;
+
 export const formatTimeWithSuffix = (us: number) => {
   if (!us || us === 0) {
     return "0us";
   }
 
-  if (us >= 1000 * 1000 * 60) {
+  if (us >= 1000 * 1000 * 60 || roundsUpTo(us / 1000 / 1000, 60)) {
     return `${(us / 1000 / 1000 / 60).toFixed(2)}m`;
   }
 
-  if (us >= 1000 * 1000) {
+  if (us >= 1000 * 1000 || roundsUpTo(us / 1000, 1000)) {
     return `${(us / 1000 / 1000).toFixed(2)}s`;
   }
 
-  if (us >= 1000) {
+  if (us >= 1000 || roundsUpTo(us, 1000)) {
     return `${(us / 1000).toFixed(2)}ms`;
   }
 
