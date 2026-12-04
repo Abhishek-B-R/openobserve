@@ -201,7 +201,8 @@ export function formatCost(cost: number): string {
  * Shows K or M suffix for large numbers
  */
 export function formatTokens(count: number): string {
-  if (count >= 1000000) {
+  // 999 950 prints as "1000.0K" at one decimal, so it belongs in the M tier.
+  if (count >= 1000000 || Number((count / 1000).toFixed(1)) >= 1000) {
     return `${(count / 1000000).toFixed(2)}M`;
   }
   if (count >= 1000) {

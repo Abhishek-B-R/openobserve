@@ -297,7 +297,12 @@ describe("formatTokens", () => {
   it("returns K-suffix for counts >= 1000", () => {
     expect(formatTokens(1000)).toBe("1.0K");
     expect(formatTokens(1500)).toBe("1.5K");
-    expect(formatTokens(999999)).toBe("1000.0K");
+    expect(formatTokens(999949)).toBe("999.9K");
+  });
+
+  it("moves to the M tier when the K value would round to 1000.0", () => {
+    expect(formatTokens(999_950)).toBe("1.00M");
+    expect(formatTokens(999_999)).toBe("1.00M");
   });
 
   it("returns M-suffix for counts >= 1,000,000", () => {
